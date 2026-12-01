@@ -6048,6 +6048,15 @@ function normalizeDateInputValue(value) {
     return parsed.toISOString().split('T')[0];
 }
 
+function toggleStudentDiseaseDetails() {
+    const diseaseField = document.getElementById('studentAnyDisease');
+    const detailsGroup = document.getElementById('studentDiseaseDetailsGroup');
+    const detailsField = document.getElementById('studentDiseaseDetails');
+    const hasDisease = diseaseField?.value === 'Yes';
+    if (detailsGroup) detailsGroup.style.display = hasDisease ? '' : 'none';
+    if (!hasDisease && detailsField) detailsField.value = '';
+}
+
 async function handleStudentFormSubmit(e) {
     e.preventDefault();
     const idField = document.getElementById('studentId');
@@ -6178,6 +6187,9 @@ async function handleStudentFormSubmit(e) {
         fatherName: fatherNameInput,
         dob: document.getElementById('studentDob').value,
         admissionDate: document.getElementById('admissionDate') ? document.getElementById('admissionDate').value : (existingStudent?.admissionDate || ''),
+        admissionNo: document.getElementById('admissionNo')?.value.trim() || '',
+        anyDisease: document.getElementById('studentAnyDisease')?.value || 'No',
+        diseaseDetails: document.getElementById('studentAnyDisease')?.value === 'Yes' ? (document.getElementById('studentDiseaseDetails')?.value.trim() || '') : '',
         classGrade: selectedClassGrade,
         section: selectedSection,
         // Subjects are allocated by admins through Student Scheduling, never from admission.
@@ -6600,6 +6612,9 @@ function viewStudent(student) {
         viewStudentCode: student.studentCode || '-',
         viewStudentName: student.fullName || '-',
         viewStudentFatherName: student.fatherName || '-',
+        viewStudentAdmissionNo: student.admissionNo || '-',
+        viewStudentAnyDisease: student.anyDisease || 'No',
+        viewStudentDiseaseDetails: student.diseaseDetails || '-',
         viewStudentDob: formatDateForDisplay(student.dob),
         viewStudentClass: student.classGrade || '-',
         viewStudentSection: student.section || 'General',
@@ -8456,6 +8471,10 @@ function editStudent(s) {
     toggleStudentForm(true);
     document.getElementById('studentId').value = s.id;
     document.getElementById('studentCode').value = s.studentCode || '';
+    if (document.getElementById('admissionNo')) document.getElementById('admissionNo').value = s.admissionNo || '';
+    if (document.getElementById('studentAnyDisease')) document.getElementById('studentAnyDisease').value = s.anyDisease || 'No';
+    if (document.getElementById('studentDiseaseDetails')) document.getElementById('studentDiseaseDetails').value = s.diseaseDetails || '';
+    toggleStudentDiseaseDetails();
     document.getElementById('fullName').value = s.fullName;
     document.getElementById('fatherName').value = s.fatherName || '';
     if (document.getElementById('studentDob')) document.getElementById('studentDob').value = s.dob || '';
