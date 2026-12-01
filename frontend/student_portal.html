@@ -3139,7 +3139,7 @@
                 <tr>
                     <td>${index + 1}<\/td>
                     <td>${escapeHtml(item.title || 'Subject')}<\/td>
-                    <td>${escapeHtml(item.details || '-').replace(/\n/g, '<br>')}<\/td>
+                    <td>${escapeHtml(item.details || '-').replace(/\n/g, '<br>')}${item.file?.dataUrl ? `<img src="${escapeHtml(item.file.dataUrl)}" alt="Class diary picture" style="display:block;max-width:100%;max-height:460px;object-fit:contain;margin-top:12px">` : ''}<\/td>
                 <\/tr>
             `).join('');
             const logoMarkup = logoDataUrl
@@ -3562,7 +3562,7 @@
                         ${group.items.map((item) => `
                             <div class="portal-diary-subject">
                                 <strong>${escapeHtml(item.title || 'Subject')}</strong>
-                                <p>${escapeHtml(item.details || '-')}</p>
+                                <p>${escapeHtml(item.details || '-')}</p>${item.file?.dataUrl ? `<img src="${escapeHtml(item.file.dataUrl)}" alt="Class diary picture" style="display:block;max-width:100%;max-height:420px;object-fit:contain;border-radius:10px;margin-top:10px">` : ''}
                             </div>
                         `).join('')}
                     </div>
