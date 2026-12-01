@@ -2998,6 +2998,15 @@
             }[char]));
         }
 
+        function displayExamType(value) {
+            const key = String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+            if (key === 'first term' || key === 'bnch mark-1') return 'Bnch Mark-1';
+            if (key === 'mid term' || key === 'bnch mark -2') return 'Bnch Mark -2';
+            if (key === 'third term' || key === '3rd term 2025-26' || key === 'bnch mark- 3') return 'Bnch Mark- 3';
+            if (key === 'final' || key === 'bnch mark -4') return 'Bnch Mark -4';
+            return String(value || '');
+        }
+
         function getLocalDateInputValue() {
             const date = new Date();
             const year = date.getFullYear();
@@ -5256,7 +5265,7 @@
                     <tr>
                         <td>${escapeHtml(formatResultRecordDate(record))}</td>
                         <td>${escapeHtml(getResultRecordClass(record, student) || '-')}</td>
-                        <td>${escapeHtml(record.termTitle || '-')}</td>
+                        <td>${escapeHtml(displayExamType(record.termTitle || '-'))}</td>
                         <td>${escapeHtml(`${formatMark(percentage)}%`)}</td>
                         <td>
                             <button type="button" class="btn-inline student-result-view-btn" data-result-index="${index}">
@@ -5290,7 +5299,7 @@
             const percentage = totalMarks ? (obtainedMarks / totalMarks) * 100 : 0;
             const status = percentage >= 40 ? 'Pass' : 'Fail';
 
-            document.getElementById('resultTerm').innerText = result.termTitle || '-';
+            document.getElementById('resultTerm').innerText = displayExamType(result.termTitle || '-');
             document.getElementById('resultStatus').innerText = status;
             document.getElementById('resultPercentage').innerText = `${formatMark(percentage)}%`;
             document.getElementById('resultPosition').innerText = result.positionGrade || '-';
@@ -5422,7 +5431,7 @@
                                 </div>
                                 <img class="print-logo" src="${escapeHtml(logoSrc)}" alt="School logo">
                             </div>
-                            <div class="term">${cachedResult.termTitle || 'Result Card'}</div>
+                            <div class="term">${displayExamType(cachedResult.termTitle || 'Result Card')}</div>
                             <div class="meta">
                                 <div><strong>Student Name:</strong> ${student.fullName || cachedResult.studentName || '-'}</div>
                                 <div><strong>Father's Name:</strong> ${student.fatherName || cachedResult.fatherName || '-'}</div>
@@ -5535,7 +5544,7 @@
             setText('performanceAttendance', attendanceText);
             setText('performanceResult', latestResult ? `${formatMark(percentage)}%` : '-');
             setText('performanceStatus', status);
-            setText('performanceTerm', latestResult?.termTitle || '-');
+            setText('performanceTerm', displayExamType(latestResult?.termTitle || '-'));
             renderStudentSkillPerformance(student);
         }
 

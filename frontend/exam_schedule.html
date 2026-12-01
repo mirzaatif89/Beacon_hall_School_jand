@@ -155,7 +155,7 @@
                                 <h4>Date Sheet Header</h4>
                                 <div class="result-form-fields">
                                     <label>School Name<input type="text" id="dateSheetSchoolName" value="Beacon Light School System" placeholder="Enter school name"></label>
-                                    <label>Exam Title<input type="text" id="dateSheetExamTitle" placeholder="Enter exam title"></label>
+                                    <label>Exam Type<select id="dateSheetExamTitle"><option>Bnch Mark-1</option><option selected>Bnch Mark -2</option><option>Bnch Mark- 3</option><option>Bnch Mark -4</option></select></label>
                                     <label>Session<input type="text" id="dateSheetSession" placeholder="Enter session"></label>
                                     <label>Target Class / Group<input type="text" id="dateSheetClassGroup" placeholder="Enter class / group"></label>
                                     <label>Campus / Branch
@@ -287,7 +287,7 @@
                                 <label>School Name<input type="text" id="schoolName" value="Beacon Light School System" placeholder="Enter school name"></label>
                                 <label>Campus / Branch<input type="text" id="campusName" placeholder="Enter campus / branch"></label>
                                 <label>Contact Line<input type="text" id="schoolContact" placeholder="Enter contact line"></label>
-                                <label>Term Title<input type="text" id="termTitle" placeholder="Enter term title"></label>
+                                <label>Exam Type<select id="termTitle"><option>Bnch Mark-1</option><option selected>Bnch Mark -2</option><option>Bnch Mark- 3</option><option>Bnch Mark -4</option></select></label>
                                 <label>Left Logo URL<input type="text" id="leftLogoUrl" value="images/logo.jpeg" placeholder="images/logo.jpeg"></label>
                                 <label>Right Logo URL<input type="text" id="rightLogoUrl" value="images/logo.jpeg" placeholder="images/logo.jpeg"></label>
                             </div>
@@ -1297,7 +1297,7 @@
 
         function isLegacyDemoDateSheetState(saved = {}) {
             return saved.dateSheetSchoolName === 'Beacon Light School System' &&
-                saved.dateSheetExamTitle === 'Mid Term Examination 2026' &&
+                saved.dateSheetExamTitle === 'Bnch Mark -2' &&
                 saved.dateSheetSession === '2025-26' &&
                 saved.dateSheetClassGroup === 'Grade 5 / Section A';
         }
@@ -1306,7 +1306,7 @@
             return saved.schoolName === 'Beacon Light School System' &&
                 saved.studentName === 'Muhammad Ali' &&
                 saved.fatherName === 'Ahmed Ali' &&
-                saved.termTitle === '3rd Term 2025-26';
+                saved.termTitle === 'Bnch Mark- 3';
         }
 
         function loadDateSheetState() {
